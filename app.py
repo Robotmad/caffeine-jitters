@@ -10,6 +10,8 @@ from system.hexpansion.config import *
 from app_components import clear_background
 from random import randint
 
+# Version number string, used by Hexpansion Management to decide if app on EEPROM needs to be updated
+VERSION = "0.0.4"
 
 class CaffeineJitter(app.App):
     def __init__(self):
@@ -177,5 +179,8 @@ class CaffeineJitter(app.App):
         self.drv.sequence[0] = Effect(self.cool_drv2605_effects[effect_choice])  # Set the effect on slot 0.
         self.drv.play() # Note that we never call stop! This means if you use the continous effects it won't stop buzzing until the next effect plays
 
-
+    def get_version(self):
+        """ Get the version of the app - this is used to determine if an upgrade is required. """
+        return VERSION
+        
 __app_export__ = CaffeineJitter
